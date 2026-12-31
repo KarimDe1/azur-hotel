@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Azur Hôtel - Accueil{% endblock %}
+
+{% block hero %}
+    <div class="hero text-center">
+        <div class="container">
+            <h1 class="display-4">Bienvenue à Azur Hôtel</h1>
+            <p class="lead">Des chambres confortables au bord de la Méditerranée.</p>
+            {% if not app.user %}
+                <a href="{{ path('app_register') }}" class="btn btn-light btn-lg">Créer un compte</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block body %}
+    {% if app.user %}
+        <div class="card card-body">
+            <h2>Bonjour {{ app.user.prenom }} !</h2>
+            <p class="mb-0">Vous êtes connecté avec l'adresse {{ app.user.email }}.</p>
+        </div>
+    {% else %}
+        <div class="card card-body">
+            <h2>Votre séjour commence ici</h2>
+            <p class="mb-0">Connectez-vous ou créez un compte pour réserver une chambre.</p>
+        </div>
+    {% endif %}
+{% endblock %}

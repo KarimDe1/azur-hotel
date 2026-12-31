@@ -1,0 +1,10 @@
+{% set route = app.request.attributes.get('_route') %}
+<nav class="mt-2">
+  <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+    <li class="nav-item">
+      <a href="{{ path('app_admin') }}" class="nav-link {{ route == 'app_admin' ? 'active' }}">
+        <i class="nav-icon fas fa-tachometer-alt"></i><p>Tableau de bord</p>
+      </a>
+    </li>
+  </ul>
+</nav>
