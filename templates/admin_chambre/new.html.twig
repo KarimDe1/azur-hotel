@@ -1,0 +1,12 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvelle chambre{% endblock %}
+{% block page_title %}Nouvelle chambre{% endblock %}
+
+{% block body %}
+<div class="card card-body">
+    {{ include('admin_chambre/_form.html.twig') }}
+</div>
+
+<a href="{{ path('app_admin_chambre_index') }}">Retour à la liste</a>
+{% endblock %}

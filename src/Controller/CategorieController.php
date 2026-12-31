@@ -76,6 +76,12 @@ final class CategorieController extends AbstractController
     public function delete(Request $request, Categorie $categorie, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
+            if (!$categorie->getChambres()->isEmpty()) {
+                $this->addFlash('danger', 'Cette catégorie contient des chambres, elle ne peut pas être supprimée.');
+
+                return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
+            }
+
             $entityManager->remove($categorie);
             $entityManager->flush();
 

@@ -1,0 +1,47 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Détails chambre{% endblock %}
+{% block page_title %}Détails chambre{% endblock %}
+
+{% block body %}
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table">
+            <tbody>
+            <tr>
+                <th>Numéro</th>
+                <td>{{ chambre.numero }}</td>
+            </tr>
+            <tr>
+                <th>Catégorie</th>
+                <td>{{ chambre.categorie.titre }}</td>
+            </tr>
+            <tr>
+                <th>Capacité</th>
+                <td>{{ chambre.capacite }} personne(s)</td>
+            </tr>
+            <tr>
+                <th>Prix / nuit</th>
+                <td>{{ chambre.prix|number_format(2, ',', ' ') }} €</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{% include 'inc/_statut.html.twig' with {'statut': chambre.statut} %}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ chambre.description|nl2br }}</td>
+            </tr>
+            <tr>
+                <th>Photo</th>
+                <td>{% if chambre.photoFilename %}<img src="{{ asset('uploads/photos/' ~ chambre.photoFilename) }}" width="300">{% endif %}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a href="{{ path('app_admin_chambre_index') }}" class="btn btn-secondary">Retour à la liste</a>
+<a href="{{ path('app_admin_chambre_edit', {'id': chambre.id}) }}" class="btn btn-warning">Modifier</a>
+{{ include('admin_chambre/_delete_form.html.twig') }}
+{% endblock %}

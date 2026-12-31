@@ -11,13 +11,14 @@
     <div class="card-body p-0">
         <table class="table table-striped">
             <thead>
-                <tr><th>Titre</th><th>Description</th><th>Actions</th></tr>
+                <tr><th>Titre</th><th>Description</th><th>Chambres</th><th>Actions</th></tr>
             </thead>
             <tbody>
             {% for categorie in categories %}
             <tr>
                 <td>{{ categorie.titre }}</td>
                 <td>{{ categorie.description }}</td>
+                <td>{{ categorie.chambres|length }}</td>
                 <td>
                     <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}" class="btn btn-sm btn-info">Voir</a>
                     <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
@@ -25,7 +26,7 @@
             </tr>
             {% else %}
             <tr>
-                <td colspan="3">Aucun enregistrement.</td>
+                <td colspan="4">Aucun enregistrement.</td>
             </tr>
             {% endfor %}
             </tbody>

@@ -1,0 +1,13 @@
+{% set statuts = {
+    'en_attente': ['En attente', 'warning'],
+    'confirmee': ['Confirmée', 'success'],
+    'annulee': ['Annulée', 'secondary'],
+    'partiel': ['Payé en partie', 'info'],
+    'paye': ['Payé', 'success'],
+    'reussi': ['Réussi', 'success'],
+    'expire': ['Expiré', 'secondary'],
+    'disponible': ['Disponible', 'success'],
+    'maintenance': ['En maintenance', 'danger']
+} %}
+{% set infos = statuts[statut] ?? [statut, 'light'] %}
+<span class="badge badge-{{ infos[1] }}">{{ infos[0] }}</span>
