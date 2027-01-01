@@ -1,0 +1,13 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modifier service{% endblock %}
+{% block page_title %}Modifier service{% endblock %}
+
+{% block body %}
+<div class="card card-body">
+    {{ include('admin_service/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+</div>
+
+<a href="{{ path('app_admin_service_index') }}" class="btn btn-secondary">Retour à la liste</a>
+{{ include('admin_service/_delete_form.html.twig') }}
+{% endblock %}

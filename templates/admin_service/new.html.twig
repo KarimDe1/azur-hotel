@@ -1,0 +1,12 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouveau service{% endblock %}
+{% block page_title %}Nouveau service{% endblock %}
+
+{% block body %}
+<div class="card card-body">
+    {{ include('admin_service/_form.html.twig') }}
+</div>
+
+<a href="{{ path('app_admin_service_index') }}">Retour à la liste</a>
+{% endblock %}
