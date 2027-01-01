@@ -1,0 +1,16 @@
+<div class="card h-100 shadow-sm">
+    {% if chambre.photoFilename %}
+        <img src="{{ asset('uploads/photos/' ~ chambre.photoFilename) }}" class="card-img-top" alt="{{ chambre }}">
+    {% else %}
+        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white">{{ chambre }}</div>
+    {% endif %}
+    <div class="card-body">
+        <span class="badge badge-info">{{ chambre.categorie.titre }}</span>
+        <h5 class="card-title mt-2">{{ chambre }}</h5>
+        <p class="card-text text-muted">{{ chambre.capacite }} personne(s)</p>
+        <p class="h5">{{ chambre.prix|number_format(2, ',', ' ') }} € <small class="text-muted">/ nuit</small></p>
+    </div>
+    <div class="card-footer bg-white">
+        <a href="{{ path('app_chambre_show', {'id': chambre.id}) }}" class="btn btn-primary btn-block">Voir la chambre</a>
+    </div>
+</div>
