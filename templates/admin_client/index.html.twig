@@ -1,0 +1,42 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Clients{% endblock %}
+{% block page_title %}Clients{% endblock %}
+
+{% block body %}
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-striped">
+            <thead>
+                <tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Inscrit le</th><th>Compte</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% for client in clients %}
+                <tr>
+                    <td>{{ client }}</td>
+                    <td>{{ client.email }}</td>
+                    <td>{{ client.telephone }}</td>
+                    <td>{{ client.createdAt|date('d/m/Y') }}</td>
+                    <td>
+                        {% if client.actif %}
+                            <span class="badge badge-success">Actif</span>
+                        {% else %}
+                            <span class="badge badge-danger">Bloqué</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ path('app_admin_client_show', {'id': client.id}) }}" class="btn btn-sm btn-info">Voir</a>
+                        <form method="post" action="{{ path('app_admin_client_bloquer', {'id': client.id}) }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('bloquer' ~ client.id) }}">
+                            <button class="btn btn-sm {{ client.actif ? 'btn-danger' : 'btn-success' }}">{{ client.actif ? 'Bloquer' : 'Débloquer' }}</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">Aucun client.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
